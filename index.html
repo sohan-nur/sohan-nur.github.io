@@ -58,6 +58,16 @@
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('site-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -122,6 +132,9 @@
 
 <body class="index-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+    <i class="bi bi-moon-stars" aria-hidden="true"></i>
+  </button>
   <header id="header" class="header d-flex flex-column justify-content-center">
     <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="navmenu" aria-expanded="false"></button>
     <nav id="navmenu" class="navmenu" aria-label="Primary navigation">

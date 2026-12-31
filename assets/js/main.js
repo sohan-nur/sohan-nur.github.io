@@ -25,6 +25,40 @@
   headerToggleBtn.addEventListener('click', headerToggle);
 
   /**
+   * Theme toggle
+   */
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeIcon = themeToggle.querySelector('i');
+
+  function setTheme(theme, persist) {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeIcon.classList.toggle('bi-moon-stars', !isDark);
+    themeIcon.classList.toggle('bi-sun', isDark);
+
+    if (persist) {
+      localStorage.setItem('site-theme', theme);
+    }
+  }
+
+  setTheme(document.documentElement.dataset.theme, false);
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme, true);
+  });
+
+  const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  if (!localStorage.getItem('site-theme')) {
+    colorSchemeQuery.addEventListener('change', event => {
+      if (!localStorage.getItem('site-theme')) {
+        setTheme(event.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+
+  /**
    * Hide mobile nav on same-page/hash links
    */
   document.querySelectorAll('#navmenu a').forEach(navmenu => {

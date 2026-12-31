@@ -131,15 +131,23 @@
    */
   const selectTyped = document.querySelector('.typed');
   if (selectTyped) {
-    let typed_strings = selectTyped.getAttribute('data-typed-items');
-    typed_strings = typed_strings.split(',');
-    new Typed('.typed', {
+    const initialString = selectTyped.textContent.trim();
+    const typed_strings = selectTyped.getAttribute('data-typed-items')
+      .split(',')
+      .map(string => string.trim())
+      .filter(string => string !== initialString);
+    let typed;
+    typed = new Typed('.typed', {
       strings: typed_strings,
       loop: true,
       startDelay: 2000,
       typeSpeed: 100,
       backSpeed: 50,
-      backDelay: 2000
+      backDelay: 2000,
+      onLastStringBackspaced: () => {
+        typed.strPos = 0;
+        typed.startDelay = 0;
+      }
     });
   }
 
